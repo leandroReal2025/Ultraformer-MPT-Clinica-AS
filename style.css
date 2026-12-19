@@ -1,0 +1,424 @@
+/* Larken é uma fonte paga: coloque o arquivo licenciado em /fonts */
+@font-face {
+    font-family: 'Larken';
+    src: url('fonts/Larken-Regular.woff2') format('woff2');
+    font-display: swap;
+}
+
+:root {
+    --branco: #FFF;
+    --pele: #EBB281;
+    --claro: #FCF1E7;
+    --texto: #3E2A1E;
+    --titulo: 'Larken', 'Cormorant Garamond', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Roboto, sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 0 20%, #ebb28155, transparent 32%),
+        radial-gradient(circle at 100% 55%, #ebb28155, transparent 30%),
+        radial-gradient(circle at 10% 90%, #ebb28144, transparent 28%),
+        var(--branco);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--titulo);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+section {
+    padding: 72px 20px;
+    max-width: 1040px;
+    margin: auto;
+}
+
+.sub {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 36px;
+}
+
+.vidro {
+    width: 100%;
+    background: rgba(255, 255, 255, .5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(235, 178, 129, .4);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(235, 178, 129, .18);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--pele);
+    color: var(--texto);
+    padding: 15px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn:hover {
+    filter: brightness(1.05);
+}
+
+:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   Topo: foto da clínica ao fundo e vídeo já visível
+   ========================================== */
+header {
+    padding: 16px 16px 40px;
+    text-align: center;
+    background:
+        linear-gradient(#fff9, #fff 96%),
+        url('img/clinica.jpg') center/cover,
+        var(--claro);
+}
+
+.marca {
+    width: auto;
+    display: inline-block;
+    padding: 8px 24px;
+    font-family: var(--titulo);
+    font-size: 1.25rem;
+}
+
+.marca small {
+    display: block;
+    font: 400 .72rem Roboto, sans-serif;
+}
+
+header h1 {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    margin: 18px auto 8px;
+    max-width: 820px;
+}
+
+header p {
+    max-width: 640px;
+    margin: 0 auto 16px;
+}
+
+header .player {
+    width: 100%;
+    max-width: min(900px, max(520px, calc((100vh - 300px) * 16 / 9)));
+    margin: 0 auto 20px;
+}
+
+.passos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.passos article {
+    padding: 26px;
+}
+
+.passos h3 {
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================
+   Vídeo / Player
+   ========================================== */
+video,
+iframe,
+.quadro {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 16px;
+    background: var(--claro);
+    display: block;
+}
+
+.player {
+    padding: 15px;
+}
+
+
+/* ==========================================
+   Ciência: profundidades
+   ========================================== */
+.ciencia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.pele {
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.pele div {
+    padding: 26px 22px;
+}
+
+.pele b {
+    display: block;
+    font: 500 1.5rem var(--titulo);
+}
+
+.pele div:nth-child(1) {
+    background: #fbeee2;
+}
+
+.pele div:nth-child(2) {
+    background: #f5d6b9;
+}
+
+.pele div:nth-child(3) {
+    background: var(--pele);
+}
+
+.motivos {
+    list-style: none;
+}
+
+.motivos li {
+    padding: 14px 0;
+    border-bottom: 1px solid #ebb28166;
+}
+
+.nota {
+    font-size: .82rem;
+    margin-top: 18px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   Comentários e carrossel
+   ========================================== */
+.comentarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.comentarios span {
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 20px 20px 20px 4px;
+}
+
+.carrossel {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 2px 24px;
+    scrollbar-width: none;
+}
+
+.carrossel blockquote {
+    flex: 0 0 min(320px, 85%);
+    scroll-snap-align: start;
+    padding: 28px;
+}
+
+.estrelas {
+    color: #b9773f;
+    letter-spacing: 3px;
+}
+
+cite {
+    display: block;
+    margin-top: 14px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+.setas {
+    text-align: center;
+}
+
+#ofertaNoVideo {
+    background-image: linear-gradient(0deg, #ebb281, #f5d6b9);
+    border-radius: 18px;
+}
+#ofertaNoVideo p {
+    text-align: center;
+    font-weight: 500;
+}
+
+.setas button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--pele);
+    background: #fff;
+    color: var(--texto);
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin: 0 6px;
+}
+
+
+/* ==========================================
+   Valor
+   ========================================== */
+.preco {
+    max-width: 520px;
+    margin: auto;
+    padding: 44px 28px;
+    text-align: center;
+}
+
+.preco s {
+    opacity: .65;
+}
+
+#valor {
+    display: none;
+}
+
+.valor {
+    font: 500 clamp(3.4rem, 12vw, 5rem) / 1.1 var(--titulo);
+}
+
+.pix {
+    background: var(--pele);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+    font-size: 1.15rem;
+}
+
+.preco ul {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+
+/* ==========================================
+   FAQ (details / summary)
+   ========================================== */
+details {
+    margin-bottom: 12px;
+    padding: 0 22px;
+    border-radius: 16px;
+}
+
+summary {
+    cursor: pointer;
+    padding: 18px 0;
+    font-weight: 500;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+details[open] summary::after {
+    content: '–';
+}
+
+details p {
+    padding-bottom: 20px;
+}
+
+
+/* ==========================================
+   Rodapé e botão do WhatsApp
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 48px 20px 110px;
+    background: var(--claro);
+}
+
+.zap {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    box-shadow: 0 8px 24px #0003;
+}
+
+
+/* ==========================================
+   Responsivo
+   ========================================== */
+@media (max-width: 760px) {
+    .ciencia {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 52px 18px;
+    }
+
+    .hero {
+        padding: 26px 20px;
+    }
+    .player {
+        padding: 6px;
+    }
+
+    section:has(.player) {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .vertical{
+        aspect-ratio: 9 / 16;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
